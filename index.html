@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saaf Hawa – Smog Sandbox for Families</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eff2;--pn:#fff;--ink:#14222b;--mu:#566b77;--ln:#d3dde3;--ac:#d9a400;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d161b;--pn:#16232b;--ink:#e7eff3;--mu:#9bb0bb;--ln:#273a45}}
+:root[data-theme="dark"]{--bg:#0d161b;--pn:#16232b;--ink:#e7eff3;--mu:#9bb0bb;--ln:#273a45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 60px}
+h1,h2,b.big{font-family:Unbounded,"DM Sans",system-ui,sans-serif}
+.stage{position:relative;border-radius:28px 28px 6px 28px;overflow:hidden;background:#889}
+#cv{display:block;width:100%;height:clamp(390px,56vw,470px);cursor:pointer;touch-action:manipulation}
+.ov{position:absolute;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.tl{left:18px;top:16px;max-width:min(380px,62%)}
+.tl h1{margin:0;font-size:clamp(1.5rem,5vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.tl p{margin:6px 0 0;font-size:.95rem}
+.tr{right:12px;top:12px;display:flex;gap:8px}
+.tr>div{background:rgba(10,18,24,.62);backdrop-filter:blur(6px);border-radius:14px;padding:8px 12px;text-align:left;min-width:108px;text-shadow:none}
+.tr small{display:block;font-size:.72rem;opacity:.8}
+.tr b{font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.1;display:block;font-weight:800}
+.tr span{font-size:.78rem;font-weight:700}
+.hint{position:absolute;left:18px;bottom:8px;font-size:.78rem;color:#fff;background:rgba(10,18,24,.55);padding:3px 10px;border-radius:99px}
+.two{display:grid;gap:14px;grid-template-columns:1fr;margin:14px 0}
+@media(min-width:820px){.two{grid-template-columns:1.1fr .9fr}}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:14px}
+.two .pn{margin:0}
+h2{margin:0 0 12px;font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+.lv{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:transparent;border:1.5px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:8px;transition:border-color .2s,background .2s}
+.lv i{flex:none;width:40px;height:22px;border-radius:99px;background:var(--ln);position:relative;transition:background .2s}
+.lv i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.lv[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.lv[aria-pressed=true] i{background:var(--ac)}.lv[aria-pressed=true] i::after{transform:translateX(18px)}
+.lv span{flex:1;font-weight:500}.lv em{display:block;font-style:normal;font-weight:400;font-size:.8rem;color:var(--mu)}
+.lv u{text-decoration:none;font-family:Unbounded,sans-serif;font-size:.8rem;font-weight:600;color:#1c9a5b;white-space:nowrap}
+.note{font-size:.8rem;color:var(--mu);margin:6px 0 0}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.pill{border:1.5px solid var(--ln);background:transparent;border-radius:99px;padding:6px 13px;font-size:.88rem}
+.pill:hover,.pill[aria-pressed=true]{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.go{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:10px 16px;font-weight:700}
+#st{font-size:.85rem;color:var(--mu);margin:8px 0}
+.fam{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.fc{border:1px solid var(--ln);border-radius:16px;padding:14px;display:flex;gap:12px}
+.fc svg{flex:none}.fc h3{margin:0;font-size:.95rem}.fc p{margin:3px 0 0;font-size:.85rem;color:var(--mu)}
+.fc strong{font-family:Unbounded,sans-serif;font-size:.9rem}
+.tlb{display:flex;align-items:flex-end;gap:3px;height:150px;margin-bottom:6px}
+.bar{flex:1;height:100%;display:flex;align-items:flex-end;background:transparent;border:0;padding:0;position:relative}
+.bar::before{content:"";display:block;width:100%;height:var(--h);background:var(--c);border-radius:5px 5px 2px 2px;transition:height .5s}
+.bar.best::after{content:"best";position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:.65rem;font-weight:700;color:#1c9a5b}
+.bar.best::before{outline:2px solid #1c9a5b;outline-offset:1px}
+.bar.now{box-shadow:0 3px 0 -1px var(--ink)}
+.ax{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mu)}
+.ask{display:flex;gap:8px}.ask input{flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1.5px solid var(--ln);background:transparent;color:var(--ink);font:inherit}
+#ans{margin-top:12px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+a.go{text-decoration:none;display:inline-block}
+.foot{font-size:.78rem;color:var(--mu);margin-top:20px}
+@media(max-width:640px){.tl{top:84px;max-width:70%}.tl p{display:none}.tr>div{min-width:0;padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="stage">
+  <canvas id="cv" role="img" aria-label="Animated cross-section of a home with smog drifting outside. Tap the windows or the purifier to change them."></canvas>
+  <div class="ov tl"><h1>Saaf Hawa</h1><p>Smog doesn’t stop at the door. Change your home and watch the air inside respond.</p></div>
+  <div class="ov tr"><div><small>Outside</small><b id="oN">0</b><span id="oC"></span></div><div><small>Inside your home</small><b id="iN">0</b><span id="iP"></span></div></div>
+  <div class="hint">Tap a window or the purifier</div>
+</section>
+
+<div class="two">
+  <section class="pn"><h2>Make your home cleaner</h2><div id="lv"></div>
+    <p class="note">Illustrative model using typical leakage and HEPA performance. Real homes vary, but the order of impact holds.</p></section>
+  <section class="pn"><h2>Air outside today</h2>
+    <input type="range" id="aqi" min="0" max="500" value="210" aria-label="Outside AQI, India scale">
+    <div class="pills" id="sc"></div>
+    <button class="go" id="loc">Use my location’s live air</button>
+    <p id="st">India NAQI scale. Drag the slider, pick a scenario, or fetch live air.</p>
+    <h2>Who lives with you?</h2>
+    <div class="pills" id="hh"></div>
+    <h2>Lane pledges</h2>
+    <div class="pills" id="pl"></div>
+    <p class="note">Illustrative: each pledge thins the smog a little. Small cuts add up when a whole lane joins.</p>
+  </section>
+</div>
+
+<section class="pn"><h2>Your family today</h2><div class="fam" id="fam"></div></section>
+<section class="pn"><h2>When to step out or air the house</h2><div class="tlb" id="tlb"></div>
+  <div class="ax"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div>
+  <p id="tli" aria-live="polite" style="margin:10px 0 0"></p>
+  <p class="note">Typical winter-day pattern: cold, still mornings and evenings trap smog. Local readings may differ.</p></section>
+<section class="pn"><h2>Ask Saaf Hawa</h2>
+  <div class="ask"><input id="q" placeholder="Do masks work? Should I open windows?" aria-label="Your question"><button class="go" id="ask">Ask</button></div>
+  <div class="pills" id="sg" style="margin-bottom:0"></div><div id="ans">Choose a question or type your own.</div></section>
+<section class="pn"><h2>Share today’s plan with family</h2>
+  <div class="row"><button class="go" id="cp">Copy plan</button><a class="go" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><span id="cps" class="note"></span></div></section>
+<p class="foot">General health information, not medical advice. If anyone has trouble breathing or chest pain, see a doctor. Live air is a PM2.5 model estimate (Open-Meteo/CAMS) converted to India’s NAQI bands.</p>
+</main>
+
+<script>
+const $=i=>document.getElementById(i),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const BANDS=[{m:50,n:"Good",c:"#2e9e6b"},{m:100,n:"Satisfactory",c:"#7fae2a"},{m:200,n:"Moderate",c:"#d9a400"},{m:300,n:"Poor",c:"#e0731a"},{m:400,n:"Very poor",c:"#d0392f"},{m:500,n:"Severe",c:"#8a1f5c"}];
+const lvl=a=>BANDS.findIndex(b=>a<=b.m)<0?5:BANDS.findIndex(b=>a<=b.m),bd=a=>BANDS[lvl(a)];
+const S={closed:false,seal:false,pur:false,fan:false,mop:false,noinc:false};
+const HH={kids:0,elder:0,resp:0,fuel:0,bike:0},PL={pool:0,idle:0,burn:0,serv:0};
+const LV=[["closed","Close the windows","Stops outdoor air flowing in"],["seal","Seal gaps around doors and windows","Draught strips are cheap"],["pur","Run a HEPA purifier","Works best in a closed room"],["fan","Exhaust fan while cooking","Cooking smoke is a big indoor source"],["mop","Wet-mop instead of sweeping","Dry sweeping lifts dust back up"],["noinc","No incense, coils or candles","Fewer particles made indoors"]];
+const HHL={kids:"Children",elder:"Elders 60+",resp:"Asthma, heart or pregnancy",fuel:"Cook on wood or chulha",bike:"Commute on two-wheeler or foot"};
+const PLL={pool:"Metro, bus or carpool",idle:"Engine off at red lights",burn:"Never burn leaves or waste",serv:"Service the vehicle"};
+const out=()=>+$("aqi").value*(1-.06*Object.values(PL).reduce((a,b)=>a+b,0));
+function indoor(s,o=out()){
+  const cl=s.closed;
+  let v=o*(cl?(s.seal?.22:.35):.85)*(s.pur?(cl?.45:.75):1)*(s.mop?.93:1)*(s.noinc?.93:1);
+  v+=o>40?(HH.fuel?(s.fan?10:45):(s.fan?4:18)):4;
+  return Math.max(4,Math.min(500,v));
+}
+/* ---------- scene ---------- */
+const cv=$("cv"),cx=cv.getContext("2d");let W,H,G;
+const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)),rgb=a=>`rgb(${a})`;
+const sky=[...Array(16)].map(()=>({w:24+Math.random()*40,h:40+Math.random()*120}));
+const OP=[...Array(300)].map(()=>({x:Math.random(),y:Math.random(),v:.25+Math.random()*.7,r:1+Math.random()*2.2,p:Math.random()*6}));
+const IP=[...Array(150)].map(()=>({x:0,y:0,vx:0,vy:0,on:0}));
+let dO=0,dI=0,tick=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const hw=Math.min(310,W*.8),hh=Math.min(175,H*.44),x=W/2-hw/2+(W>760?W*.14:0),gy=H-30;
+  G={x,y:gy-hh,w:hw,h:hh,gy,win:[{x:x+hw*.1,y:gy-hh*.78,w:hw*.2,h:hh*.4},{x:x+hw*.7,y:gy-hh*.78,w:hw*.2,h:hh*.4}],pur:{x:x+hw*.45,y:gy-50,w:hw*.1,h:46}};draw()}
+function draw(){
+  const o=dO,i=dI,t=Math.min(o/450,1);
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,rgb(mix([84,158,224],[74,58,60],t)));g.addColorStop(1,rgb(mix([205,231,247],[168,142,114],t)));
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.save();cx.globalAlpha=1-t*.88;cx.shadowColor="#fff3c4";cx.shadowBlur=40;cx.fillStyle="#fff1b8";cx.beginPath();cx.arc(W*.78,H*.2,30,0,7);cx.fill();cx.restore();
+  let bx=0;sky.forEach(b=>{cx.fillStyle=rgb(mix([78,98,118],[96,84,80],t));cx.globalAlpha=.55;cx.fillRect(bx,G.gy-b.h*1.1,b.w,b.h*1.1);bx+=W/16});cx.globalAlpha=1;
+  const hz=cx.createLinearGradient(0,H*.3,0,H);hz.addColorStop(0,"rgba(150,120,90,0)");hz.addColorStop(1,`rgba(150,120,90,${t*.55})`);cx.fillStyle=hz;cx.fillRect(0,0,W,H);
+  cx.fillStyle="#26332d";cx.fillRect(0,G.gy,W,H-G.gy);
+  const n=Math.round(o/500*300)+4;
+  cx.fillStyle=`rgba(120,86,56,${.35+t*.35})`;
+  for(let k=0;k<n;k++){const p=OP[k];let x=((p.x*W+tick*p.v*.5)%(W+20))-10,y=p.y*(G.gy-8)+Math.sin(tick*.02+p.p)*6;
+    if(x>G.x&&x<G.x+G.w&&y>G.y-52)continue;cx.beginPath();cx.arc(x,y,p.r,0,7);cx.fill()}
+  // house
+  cx.fillStyle="#7b4b3b";cx.beginPath();cx.moveTo(G.x-14,G.y);cx.lineTo(G.x+G.w/2,G.y-52);cx.lineTo(G.x+G.w+14,G.y);cx.fill();
+  cx.fillStyle="#efe8dc";cx.fillRect(G.x,G.y,G.w,G.h);
+  cx.fillStyle=`rgba(125,88,55,${Math.min(i/500,1)*.5})`;cx.fillRect(G.x,G.y,G.w,G.h);
+  cx.fillStyle="#6b4a3a";cx.fillRect(G.x+G.w*.46+ (G.w*.1-26)/2,G.gy-70,26,70);
+  G.win.forEach(w=>{cx.fillStyle="#fff";cx.fillRect(w.x-3,w.y-3,w.w+6,w.h+6);
+    if(S.closed){cx.fillStyle="#a8d3ee";cx.fillRect(w.x,w.y,w.w,w.h);cx.fillStyle="#fff";cx.fillRect(w.x+w.w/2-1,w.y,2,w.h)}
+    else{cx.fillStyle="#3a2f2b";cx.fillRect(w.x,w.y,w.w,w.h);cx.fillStyle="#a8d3ee";cx.beginPath();cx.moveTo(w.x,w.y);cx.lineTo(w.x+w.w*.35,w.y+4);cx.lineTo(w.x+w.w*.35,w.y+w.h-4);cx.lineTo(w.x,w.y+w.h);cx.fill()}});
+  // purifier
+  const p=G.pur;if(S.pur){cx.strokeStyle="rgba(60,170,255,.55)";cx.lineWidth=2;for(let r=0;r<3;r++){cx.beginPath();cx.arc(p.x+p.w/2,p.y+8,16+((tick*.4+r*14)%42),Math.PI,0);cx.stroke()}}
+  cx.fillStyle=S.pur?"#cfe9f7":"#d6d2c8";cx.fillRect(p.x,p.y,p.w,p.h);cx.fillStyle=S.pur?"#2f9bff":"#9a958a";cx.fillRect(p.x+4,p.y+6,p.w-8,5);
+  // indoor particles
+  const m=Math.round(i/500*150)+2;
+  for(let k=0;k<IP.length;k++){const q=IP[k];
+    if(k>=m){q.on=0;continue}
+    if(!q.on){q.on=1;const w=G.win[k%2];q.x=S.closed?G.x+10+Math.random()*(G.w-20):w.x+w.w/2;q.y=S.closed?G.y+8+Math.random()*(G.h-16):w.y+Math.random()*w.h;q.vx=(Math.random()-.5)*.3;q.vy=(Math.random()-.5)*.3}
+    q.x+=q.vx+(S.pur?(p.x+p.w/2-q.x)*.004:0);q.y+=q.vy+(S.pur?(p.y+8-q.y)*.004:0);
+    if(q.x<G.x+6||q.x>G.x+G.w-6)q.vx*=-1;if(q.y<G.y+6||q.y>G.gy-4)q.vy*=-1;
+    if(S.pur&&Math.hypot(q.x-p.x-p.w/2,q.y-p.y)<10)q.on=0;
+    cx.fillStyle="rgba(110,70,45,.8)";cx.beginPath();cx.arc(q.x,q.y,1.8,0,7);cx.fill()}
+}
+function loop(){tick++;const o=out(),i=indoor(S);dO+=(o-dO)*.08;dI+=(i-dI)*.08;
+  $("oN").textContent=Math.round(dO);$("iN").textContent=Math.round(dI);draw();if(!RM)requestAnimationFrame(loop)}
+cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,
+  hit=b=>x>=b.x-8&&x<=b.x+b.w+8&&y>=b.y-8&&y<=b.y+b.h+8;
+  if(G.win.some(hit)){S.closed=!S.closed;render()}else if(hit(G.pur)){S.pur=!S.pur;render()}});
+/* ---------- UI ---------- */
+function btnList(el,obj,labels,state){el.innerHTML=Object.keys(labels).map(k=>`<button class="pill" data-k="${k}" aria-pressed="${!!state[k]}">${labels[k]}</button>`).join("");
+  el.onclick=e=>{const k=e.target.dataset.k;if(k){state[k]=state[k]?0:1;render()}}}
+btnList($("hh"),0,HHL,HH);btnList($("pl"),0,PLL,PL);
+$("sc").innerHTML=[["Clear day",45],["Typical winter",180],["Smoggy morning",260],["Severe night",430]].map(([n,v])=>`<button class="pill" data-v="${v}">${n}</button>`).join("");
+$("sc").onclick=e=>{if(e.target.dataset.v){$("aqi").value=e.target.dataset.v;$("st").textContent="Scenario set. Drag to fine-tune.";render()}};
+$("aqi").oninput=()=>{$("st").textContent="Using your value.";render()};
+$("lv").onclick=e=>{const b=e.target.closest(".lv");if(b){S[b.dataset.k]=!S[b.dataset.k];render()}};
+const naqi=p=>{for(const[l,h,a,b]of[[0,30,0,50],[30,60,50,100],[60,90,100,200],[90,120,200,300],[120,250,300,400],[250,500,400,500]])if(p<=h)return Math.round(a+(p-l)*(b-a)/(h-l));return 500};
+$("loc").onclick=()=>{const s=$("st");if(!navigator.geolocation){s.textContent="Location isn’t available. Use the slider.";return}
+  s.textContent="Finding you…";navigator.geolocation.getCurrentPosition(async p=>{try{
+    const j=await(await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=pm2_5`)).json();
+    const pm=j.current.pm2_5,a=naqi(pm);$("aqi").value=a;s.textContent=`Live PM2.5 ${Math.round(pm)} µg/m³ gives AQI ${a} (model estimate).`;render()}
+    catch(e){s.textContent="Couldn’t fetch live data here. Use the slider."}},()=>{s.textContent="Location permission denied. Use the slider."})};
+const PEOPLE=[["adult","Adult","🧑",[999,999,120,45,15,0]],["kids","Child","🧒",[999,120,45,15,0,0]],["elder","Grandparent","🧓",[999,120,40,15,0,0]],["resp","Asthma, heart or pregnancy","🫁",[999,90,30,10,0,0]]];
+const fmt=m=>m>=999?"No limit":m==0?"Only if essential":m>=60?m/60+" h":m+" min";
+function fam(a,i){const L=lvl(a),c=bd(a).c;
+  $("fam").innerHTML=PEOPLE.filter(p=>p[0]=="adult"||HH[p[0]]).map(([k,n,e,lim])=>{
+    const mask=k=="kids"?(L>=2?"Masks rarely fit children, so limit time instead.":"Light play is fine."):(L>=2?"Wear a fitted N95 outside.":"No mask needed.");
+    const ex=k=="adult"&&HH.bike&&L>=2?" Take quiet lanes on your commute.":"";
+    return `<div class="fc"><svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="${n} exposure ring"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ln)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="${163.4*(1-Math.min(a/400,1))}" transform="rotate(-90 32 32)"/><text x="32" y="39" text-anchor="middle" font-size="22">${e}</text></svg>
+    <div><h3>${n}</h3><p>Outdoors today: <strong>${fmt(lim[L])}</strong></p><p>${mask}${ex} Home air ≈ ${Math.round(i)}.</p></div></div>`}).join("")}
+const MU=[1,1,.95,.95,1,1.05,1.2,1.35,1.3,1.15,.95,.8,.7,.65,.65,.7,.85,1.05,1.25,1.35,1.3,1.2,1.1,1.05];
+const hr=h=>(h%12||12)+(h<12?" am":" pm");
+function tline(a){const v=MU.map(m=>Math.min(500,a*m));let bi=9,bs=1e9;for(let h=9;h<=16;h++){const s=v[h]+v[h+1]+v[h+2];if(s<bs){bs=s;bi=h}}
+  const nowH=new Date().getHours();
+  $("tlb").innerHTML=v.map((x,h)=>`<button class="bar${h>=bi&&h<bi+3?" best":""}${h==nowH?" now":""}" data-h="${h}" aria-label="${hr(h)}, AQI about ${Math.round(x)}" style="--h:${Math.max(6,x/500*100)}%;--c:${bd(x).c}"></button>`).join("");
+  const say=h=>{const x=v[h],L=lvl(x);$("tli").innerHTML=`<b>${hr(h)}</b>: AQI about ${Math.round(x)} (${bd(x).n}). ${L<=1?"Fine for time outside and for airing the house.":L==2?"Okay for short outings; air the house only briefly.":"Better to stay in. Keep windows shut."}`};
+  $("tlb").onclick=e=>{const b=e.target.closest(".bar");if(b)say(+b.dataset.h)};
+  $("tli").innerHTML=`<b>Best window today: ${hr(bi)} to ${hr(bi+3)}.</b> Air the house or go out then. Tap any bar for details.`}
+const FAQ=[["Do masks work?",["mask","n95","cloth"],()=>"A well-fitted N95/FFP2 filters most fine particles. Cloth and surgical masks filter little PM2.5. Check for leaks at the nose and cheeks."],
+["Should I open windows?",["window","open","air"],a=>a<=100?"Yes, today’s air is fine. Ventilate for 15 to 30 minutes.":"Keep them mostly shut. If you must, air the house for 10 to 15 minutes in the best window shown above."],
+["Is a purifier worth it?",["purifier","hepa"],()=>"Yes, a HEPA purifier is the biggest single indoor fix. Size it to the room, close the doors and windows, and change filters on time."],
+["Is it safe for kids to play?",["child","kid","school","play"],a=>a>200?"Not outdoors today. Children breathe faster for their size. Keep play indoors and watch for cough or wheeze.":"Light play is fine, ideally around midday."],
+["Can I exercise outside?",["exercise","run","walk","gym","jog"],a=>a<=100?"Yes, enjoy it.":a<=200?"Keep it light and short, away from busy roads.":"Move it indoors today."],
+["Why is winter worse?",["why","winter","smog"],()=>"Cold air near the ground sits under a warmer layer and there’s little wind, so pollution from traffic, burning and cooking stays trapped."],
+["Does cooking pollute?",["cook","kitchen","fry","chulha"],()=>"Yes. Frying and wood or chulha cooking add many fine particles. Use the exhaust fan during and 15 minutes after cooking."]];
+$("sg").innerHTML=FAQ.map((f,i)=>`<button class="pill" data-i="${i}">${f[0]}</button>`).join("");
+const show=f=>$("ans").innerHTML=`<b>${f[0]}</b><br>${f[2](+$("aqi").value)}`;
+$("sg").onclick=e=>{if(e.target.dataset.i)show(FAQ[e.target.dataset.i])};
+const doAsk=()=>{const t=$("q").value.toLowerCase();let b=null,s=0;FAQ.forEach(f=>{const c=f[1].filter(w=>t.includes(w)).length;if(c>s){s=c;b=f}});
+  b?show(b):$("ans").textContent="I can answer about masks, windows, purifiers, kids, exercise, cooking and why winter is worse."};
+$("ask").onclick=doAsk;$("q").onkeydown=e=>{if(e.key=="Enter")doAsk()};
+function render(){const o=out(),i=indoor(S),b=bd(o);
+  document.documentElement.style.setProperty("--ac",b.c);
+  $("oC").textContent=b.n;$("iP").textContent=o>0?(i<o?Math.round((1-i/o)*100)+"% cleaner":"same as outside"):"";
+  $("lv").innerHTML=LV.map(([k,n,d])=>{const on=S[k],a={...S,[k]:true},c={...S,[k]:false},sv=Math.round(indoor(c,o)-indoor(a,o));
+    return `<button class="lv" data-k="${k}" aria-pressed="${on}"><i></i><span>${n}<em>${d}</em></span><u>−${Math.max(0,sv)}</u></button>`}).join("");
+  btnList($("hh"),0,HHL,HH);btnList($("pl"),0,PLL,PL);
+  fam(o,i);tline(o);
+  const acts=LV.filter(l=>S[l[0]]).map(l=>l[1].toLowerCase()).join(", ")||"a few small changes";
+  const txt=`Saaf Hawa: today’s outside AQI is about ${Math.round(o)} (${b.n}). Our plan: ${acts}. That can take our home air to about ${Math.round(i)}. Best time to air the house: ${$("tli").textContent.match(/Best window today: ([^.]*)\./)?.[1]||"afternoon"}.`;
+  $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("cps").textContent="Copied."}catch(e){$("cps").textContent="Copy isn’t available here. Use WhatsApp."}};
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(txt);
+  if(RM){dO=o;dI=i;$("oN").textContent=Math.round(o);$("iN").textContent=Math.round(i);draw()}}
+addEventListener("resize",size);
+size();render();if(RM){dO=out();dI=indoor(S);render()}else{dO=0;dI=0;loop()}
+</script>
+</body>
+</html>
